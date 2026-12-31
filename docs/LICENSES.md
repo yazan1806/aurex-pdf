@@ -1,0 +1,25 @@
+# Aurex PDF licensing and redistribution notes
+
+The 0.10.0 Windows packages also include LibreOffice 26.8.3, the veraPDF 1.30.4 validator, a Java runtime generated with jlink from Eclipse Adoptium JDK 17.0.21, the Qwen2.5 0.5B Instruct ONNX conversion, ONNX Runtime, Tokenizers, OpenDyslexic and pywin32. See resources/office, resources/validator/runtime/legal, the validator JAR metadata, resources/assistant/LICENSE.txt and the notices inventory. Build sources are identified by engine/fetch_formats.py, engine/fetch_assistant.py, package-lock.json and requirements.txt. Review redistribution and corresponding-source obligations before publication.
+
+Aurex PDF 0.9 uses the GNU Affero General Public License version 3 only. See the project LICENSE or Aurex-AGPL-3.0.txt in the packaged notices folder. The original source includes the desktop shell, React components, Python worker and build scripts. Keep that source with the corresponding release. The product name and original artwork are independent of third-party PDF products.
+
+The build script `tests/notices.py` compiles a local notice directory from the installed dependencies and checked-in upstream texts. Run it in the project virtual environment after installing the locked packages and staging OCR data. The resulting `notices/INVENTORY.md` lists versions, declared terms and relative notice locations. This list includes some build dependencies. It does not assert that every listed package ships or that every binary has undergone a legal audit.
+
+## Components and origins
+
+- Electron includes Chromium and Node.js. See `javascript/electron/LICENSE` and `LICENSES.chromium.html`. React, React DOM and Scheduler supply the renderer. Lucide supplies icons under the terms reproduced in its LICENSE.
+- Mozilla PDF.js supplies PDF rendering, worker code, character maps, standard fonts and WebAssembly resources. See `javascript/pdfjs-dist`, including separate Foxit, Liberation, Adobe CMap, decoder and other auxiliary notices. The installed package also includes notices for resources outside the subset copied by Vite.
+- [PyMuPDF and MuPDF](https://pymupdf.readthedocs.io/en/latest/about.html#license-and-copyright) are dual-licensed. This build uses the AGPL option. No commercial Artifex license was acquired. See `native/MuPDF`, `native/MuPDF-thirdparty` and `python/pymupdf`. Source for [PyMuPDF 2.3](https://pypi.org/project/PyMuPDF/2.3/#files) and [MuPDF 1.28.7](https://github.com/ArtifexSoftware/mupdf/tree/1.28.7) is available upstream.
+- pikepdf is licensed under the [Mozilla Public License 2.0](https://www.mozilla.org/en-US/MPL/2.0/). The unmodified [pikepdf 10.18.5 source](https://pypi.org/project/pikepdf/10.18.5/#files) and [qpdf 12.4.2](https://github.com/qpdf/qpdf/tree/v12.4.2) are available upstream. See the qpdf NOTICE alongside its Apache license.
+- Tesseract, Leptonica and their native libraries are supplied by the tesserocr Windows wheel. See `ocr/runtime`, including its nested .wheel-licenses directory. See `ocr/tessdata` for language data terms. Current library versions are recorded by tesserocr at build time.
+- The worker incorporates CPython and third-party packages through PyInstaller. Consult `python/` for the interpreter, bootloader exception, Pillow and its native codecs, lxml, NumPy, python-docx, python-pptx, openpyxl, cryptography, pyHanko and other packages. For openpyxl and et_xmlfile, the wheels omit separate license files. Their code declares MIT, so their copyright lines were paired with standard MIT terms. The ElementTree notice is also included.
+- The checked-in upstream license copies have origin URLs and SHA-256 values in `tests/upstream/sources.json`, copied into `native/sources.json`. These include a superset of the upstream MuPDF third-party tree, plus OpenSSL, libffi and qpdf. The two empty PyMuPDF compatibility wheels, pip and the excluded ONNX Runtime are omitted.
+- The editor uses locally installed Windows fonts for substitutions. Font files are not shipped as standalone resources. PDF outputs can embed system fonts. Check the embedding rights of any fonts used in documents to be distributed.
+
+## Before public redistribution
+
+Review the exact release and its matching source, including applicable build dependencies and changes, under [AGPLv3](https://www.gnu.org/licenses/agpl-3.0.html), particularly sections 5, 6 and 13. Arrange access to all required corresponding source when distributing binaries. Upstream links above identify components and do not by themselves establish compliance. Obtain separate advice before distributing a proprietary variant.
+
+Review the native runtime and codec inventory for each target, including LGPL components such as libiconv in the tesserocr wheel, Windows runtime redistribution terms, cryptographic libraries, fonts, language data and the installer tooling. Retain all applicable notices and arrange source or relinking access where required. No independent license clearance, patent clearance or complete transitive binary audit has been performed.
+

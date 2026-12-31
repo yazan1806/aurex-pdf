@@ -1,0 +1,14 @@
+const fs = require("node:fs");
+const { sign } = require("node:crypto");
+const { manifest } = require("../desktop/updates.cjs");
+const { version } = require("../package.json");
+const name = "Aurex-PDF-Setup-" + version + "-x64.exe";
+const size = fs.statSync("release/" + name).size;
+const checksums = fs.readFileSync("release/SHA256SUMS.txt", "utf8").split(/\r?\n/);
+const sha256 = checksums.find(line => line.endsWith("  " + name))?.split(" ")[0];
+const bytes = Buffer.from(JSON.stringify({version, name, size, sha256}));
+const key = Buffer.from(fs.readFileSync(0, "utf8").trim(), "base64");
+const signature = sign(null, bytes, {key, type:"pkcs8", format:"der"});
+manifest(bytes, signature, "v" + version);
+fs.writeFileSync("release/update.json", bytes);
+fs.writeFileSync("release/update.sig", signature);

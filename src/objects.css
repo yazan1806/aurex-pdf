@@ -1,0 +1,191 @@
+.obj-overlay {
+  position: absolute;
+  inset: 0;
+  cursor: default;
+  z-index: 6;
+  touch-action: none;
+  direction: ltr;
+}
+.obj-overlay .obj-box {
+  position: absolute;
+  display: block;
+  padding: 0;
+  min-height: 0;
+  min-width: 0;
+  background: transparent;
+  outline: 1px dashed #2968d15e;
+  cursor: move;
+  border-radius: 0;
+  border: none;
+  transform: none !important;
+}
+.obj-overlay button.obj-box:is(:hover, .active, :focus-visible) {
+  background: #3374ff12;
+  outline: 1px solid #175fee;
+}
+.obj-overlay .obj-box.changed {
+  outline: 2px solid #1b65ec;
+  background: #175fff16;
+}
+.obj-overlay .obj-box.removed {
+  outline: 2px dashed #b4202b;
+  background: #ff333337;
+}
+.obj-selection {
+  position: absolute;
+  outline: 1.75px solid #165ee4;
+  z-index: 5;
+  pointer-events: none;
+}
+.obj-handle {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid #155ee6;
+  box-shadow: 0 1px 3px #09203730;
+  border-radius: 2px;
+  pointer-events: auto;
+}
+.obj-guide {
+  position: absolute;
+  pointer-events: none;
+  background: #d92091;
+  z-index: 6;
+}
+.obj-scale {
+  position: absolute;
+  pointer-events: none;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  background: #f4f7fce6;
+  color: #284263;
+  font: 9px/10px "Segoe UI";
+  overflow: hidden;
+}
+.obj-scale span {
+  position: absolute;
+}
+.obj-scale.x {
+  width: 100%;
+  height: 17px;
+  border-bottom: 1px solid #bdd0e9;
+  background-image: linear-gradient(to right, #89a4c8 1px, transparent 1px);
+  background-repeat: repeat-x;
+  background-position: bottom;
+}
+.obj-scale.y {
+  width: 17px;
+  height: 100%;
+  border-right: 1px solid #bdd0e9;
+  background-image: linear-gradient(to bottom, #89a4c8 1px, transparent 1px);
+}
+.obj-scale.x span {
+  padding: 1px 3px;
+  background: #f4f7fc;
+}
+.obj-scale.y span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  background: #f4f7fc;
+  padding: 3px 1px;
+}
+.obj-panel {
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border-inline-start: 1px solid var(--line);
+  width: clamp(218px, 19vw, 286px);
+  flex-shrink: 0;
+  min-height: 0;
+  overflow: auto;
+}
+.obj-panel header,
+.obj-panel footer {
+  padding: 9px 14px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+.obj-panel section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 14px;
+  overflow: auto;
+}
+.obj-panel .obj-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.obj-panel label {
+  font-size: 12px;
+  color: var(--muted);
+}
+.obj-panel input,
+.obj-panel select {
+  width: 100%;
+  color: var(--text);
+  font-size: 13px;
+  padding: 6px;
+  margin-top: 3px;
+}
+.obj-panel footer {
+  border-top: 1px solid var(--line);
+  margin-top: auto;
+}
+.obj-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.obj-actions button {
+  padding: 5px 8px;
+  min-width: 32px;
+}
+.obj-actions.obj-align {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-block-start: 1px solid var(--line);
+  padding-top: 8px;
+}
+.obj-panel header,
+.obj-panel footer {
+  flex-shrink: 0;
+}
+.obj-panel section {
+  flex: 1 1 auto;
+}
+.obj-panel small {
+  line-height: 1.55;
+}
+.obj-preview {
+  white-space: pre-wrap;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  max-height: 104px;
+  line-height: 1.5;
+  padding: 8px 10px;
+  border-inline-start: 3px solid #3472ed;
+  background: var(--bg);
+  font-size: 13px;
+  border-radius: 4px;
+}
+.obj-panel section > * {
+  flex-shrink: 0;
+}
+.Simple .obj-overlay .obj-box {
+  min-height: 0;
+}
+@media (max-width: 850px) {
+  .obj-panel {
+    width: 184px;
+  }
+  .obj-panel header,
+  .obj-panel footer,
+  .obj-panel section {
+    padding: 7px;
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "name": "aurex-pdf",
+  "productName": "Aurex PDF",
+  "version": "0.15.0",
+  "author": "Aurex PDF contributors",
+  "license": "AGPL-3.0-only",
+  "description": "Offline PDF workspace for Windows",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "start": "npm run build && electron .",
+    "test": "node tests/app.cjs",
+    "worker": "powershell -NoProfile -ExecutionPolicy Bypass -File build-worker.ps1",
+    "package": "npm run build && electron-builder --win nsis zip --x64"
+  },
+  "build": {
+    "appId": "org.aurexpdf.desktop",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "desktop/**/*",
+      "assets/icon.ico",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "vendor/office",
+        "to": "office",
+        "filter": [
+          "**/*",
+          "!*.msi"
+        ]
+      },
+      {
+        "from": "vendor/validator",
+        "to": "validator"
+      },
+      {
+        "from": "vendor/assistant",
+        "to": "assistant"
+      },
+      {
+        "from": "worker/AurexEngine",
+        "to": "engine"
+      },
+      {
+        "from": "vendor/ocr",
+        "to": "ocr"
+      },
+      {
+        "from": "notices",
+        "to": "notices"
+      }
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "signAndEditExecutable": true,
+      "artifactName": "Aurex-PDF-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Aurex-PDF-Setup-${version}-${arch}.${ext}",
+      "createDesktopShortcut": true
+    },
+    "fileAssociations": [
+      {
+        "ext": "pdf",
+        "name": "PDF document",
+        "role": "Editor"
+      }
+    ]
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource/opendyslexic": "^5.3.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "lucide-react": "^1.94.0",
+    "pdfjs-dist": "^6.5.438",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  }
+}
