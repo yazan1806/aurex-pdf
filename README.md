@@ -10,6 +10,20 @@ An offline PDF reader, editor and converter. Download the [latest Windows releas
 
 Start with a non-sensitive copy. Open the [user manual](docs/MANUAL.md) or press Ctrl+K inside the app. Signed PDFs, password handling, irreversible content removal and font substitution need special care.
 
+## Download with PowerShell
+
+Run this in Windows PowerShell or PowerShell 7. It saves the latest setup EXE in Downloads and checks the GitHub SHA-256 digest. Open the verified file to start the wizard.
+
+```powershell
+$r = Invoke-RestMethod https://api.github.com/repos/yazan1806/aurex-pdf/releases/latest
+$a = $r.assets | Where-Object name -like 'Aurex-PDF-Setup-*-x64.exe'
+if (!$a -or $a.digest -notmatch '^sha256:[0-9a-f]{64}$') { throw 'No verified installer found' }
+$file = Join-Path "$env:USERPROFILE\Downloads" $a.name
+curl.exe -fL --output "$file" $a.browser_download_url
+if ($LASTEXITCODE -or "sha256:$((Get-FileHash $file).Hash)" -ne $a.digest) { throw 'Download verification failed' }
+Write-Output "Verified installer $file"
+```
+
 ## Updates
 
 Press Ctrl+K and search for **Check for updates** or choose it on the Help ribbon. The public release requires no GitHub account. Aurex checks only when requested. It verifies the signed version, installer size and SHA-256 before asking to close the app and start setup. Save open documents first. To stay portable, download and extract the new ZIP separately.
