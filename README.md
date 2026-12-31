@@ -12,7 +12,7 @@ Start with a non-sensitive copy. Open the [user manual](docs/MANUAL.md) or press
 
 ## Updates
 
-Press Ctrl+K and search for **Check for updates** or choose it on the Help ribbon. For private releases, sign in with GitHub CLI or Git for Windows using an account with repository access. Aurex checks only when requested. It verifies the signed version, installer size and SHA-256 before asking to close the app and start setup. Save open documents first. To stay portable, download and extract the new ZIP separately.
+Press Ctrl+K and search for **Check for updates** or choose it on the Help ribbon. The public release requires no GitHub account. Aurex checks only when requested. It verifies the signed version, installer size and SHA-256 before asking to close the app and start setup. Save open documents first. To stay portable, download and extract the new ZIP separately.
 
 To publish a new version, increment the npm version, rebuild, test and push the source to main. Run `tests/bundle.py` with the project Python environment to verify archives and generate checksums. On the signing PC, run `powershell -NoProfile -File tests/publish.ps1 -Publish` with Git Credential Manager signed in. The script signs the manifest, verifies the GitHub asset digests and publishes the draft. The private key is bound to the original Windows user and PC in `%LOCALAPPDATA%\AurexReleaseKeys`. Preserve the signing environment for future updates.
 

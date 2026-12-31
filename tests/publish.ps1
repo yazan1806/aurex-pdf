@@ -29,7 +29,7 @@ foreach ($file in $assets) {
         throw "Checksum mismatch: $file"
     }
 }
-$release = @(Invoke-RestMethod "$repo/releases" -Headers $headers | Where-Object tag_name -eq $tag)
+$release = @((Invoke-RestMethod "$repo/releases" -Headers $headers) | Where-Object tag_name -eq $tag)
 if (!$release.Count) {
     $body = @{tag_name=$tag; target_commitish=$commit; name="Aurex PDF $version"; draft=$true
         body="Windows x64. Run the setup EXE or extract the entire portable ZIP. Help > Check for updates checks GitHub when requested. Windows may warn about the unsigned installer. Source and SHA-256 checksums are included."}
