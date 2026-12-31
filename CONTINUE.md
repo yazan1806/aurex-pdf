@@ -79,5 +79,5 @@ This project was created locally in the user's phantom pdf folder. Keep the exis
 - Do not use the scratch qa/pack preflight installer for distribution. Only release artifacts match the final UI and worker.
 ## 0.15.0 GitHub release
 
-Repository https://github.com/yazan1806/aurex-pdf. The 0.15.0 build uses qa/package22.log. Run tests/bundle.py once the EXE and ZIP are complete, then tests/publish.ps1 with -Publish from the signing account after pushing main. Verify with node tests/updates.cjs --published. The original 0.14.0 build is retained.
+Public repository https://github.com/yazan1806/aurex-pdf. Published v0.15.0 at 893c6b6. The packaged desktop suite, archive tests, public PowerShell download and SHA-256 verification passed. The live update check returned up to date. The wizard and a real upgrade to a later version remain untested. See qa/package22.log, qa/publish22.log and qa/updates22.log. For the next release follow README.md and use the same signing account. The original 0.14.0 build is retained.
 

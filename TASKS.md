@@ -89,4 +89,5 @@ The 0.9.0 preview covers working paths in all six phases. Checked items describe
 - [ ] Complete translation and manual assistive technology coverage, scanner support and untrusted-file isolation
 - [ ] Complete remaining items in docs/FEATURES.md and review distribution terms before a public production release
 - [x] Add an on-demand GitHub update check and verify version and download validation.
-- [ ] Publish and verify the 0.15.0 release and test the live update check.
+- [x] Publish and verify the 0.15.0 release and test the live update check.
+- [x] Download the public installer with PowerShell and verify its SHA-256.
